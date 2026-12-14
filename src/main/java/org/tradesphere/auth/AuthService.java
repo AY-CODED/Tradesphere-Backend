@@ -26,6 +26,12 @@ public class AuthService {
         }
 
         User.Role assignedRole = request.role() != null ? request.role() : User.Role.BUYER;
+        if (assignedRole == User.Role.ADMIN) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Administrator accounts cannot be created through signup."
+            );
+        }
 
         User user = User.builder()
                 .fullName(request.fullName().trim())
@@ -78,6 +84,12 @@ public class AuthService {
         user.setPhoneNumber(request.phoneNumber() != null ? request.phoneNumber().trim() : null);
         user.setEmail(request.email().trim().toLowerCase());
         if (request.role() != null) {
+            if (request.role() == User.Role.ADMIN) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Administrator role cannot be assigned through profile update."
+                );
+            }
             user.setRole(request.role());
         }
 

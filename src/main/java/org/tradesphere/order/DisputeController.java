@@ -45,10 +45,7 @@ public class DisputeController {
         Order order = null;
         if (request.orderId() != null && !request.orderId().isBlank()) {
             order = orderRepository.findById(request.orderId()).orElse(null);
-            if (order != null) {
-                order.setStatus(Order.OrderStatus.DISPUTED);
-                orderRepository.save(order);
-            }
+            // Disputes are tracked separately so order payment state remains authoritative.
         }
 
         String stakeholderName = user != null && user.getFullName() != null

@@ -85,6 +85,12 @@ public class SecurityConfig {
                                 "/api/v1/auth/logout"
                         ).permitAll()
 
+                        // Stripe verifies webhooks using their signature header.
+                        .requestMatchers(
+                                "/payments/webhook",
+                                "/api/v1/payments/webhook"
+                        ).permitAll()
+
                         // Public product read endpoints.
                         .requestMatchers(
                                 HttpMethod.GET,

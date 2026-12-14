@@ -63,7 +63,7 @@ public class NotificationService {
             create(
                     event.buyerId(),
                     "Order Confirmed",
-                    "Your order #" + shortOrderId + " ($" + event.totalAmount() + ") has been placed and secured in escrow.",
+                    "Your order #" + shortOrderId + " ($" + event.totalAmount() + ") has been placed. Seller paid only on acceptance.",
                     "ORDER",
                     "/account?section=My%20orders"
             );

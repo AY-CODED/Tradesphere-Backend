@@ -9,7 +9,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Document(collection = "orders")
 @Getter
@@ -41,10 +43,7 @@ public class Order {
     private BigDecimal totalAmount;
 
     @Builder.Default
-    private OrderStatus status = OrderStatus.PENDING;
-
-    @Builder.Default
-    private boolean packingApproved = false;
+    private OrderStatus status = OrderStatus.PENDING_PAYMENT;
 
     @Builder.Default
     private Instant createdAt = Instant.now();
@@ -52,7 +51,29 @@ public class Order {
     @Builder.Default
     private List<OrderItem> items = new ArrayList<>();
 
+    private String photoProofUrl;
+
+    private String checkoutSessionId;
+
+    private String paymentIntentId;
+
+    private String chargeId;
+
+    private String refundId;
+
+    @Builder.Default
+    private Map<String, String> transferIds = new HashMap<>();
+
+    private long totalAmountCents;
+
     public enum OrderStatus {
-        PENDING, PAID, SHIPPED, COMPLETED, DISPUTED, CANCELLED
+        PENDING_PAYMENT,
+        PAID_HELD,
+        PHOTO_PROOF_RECEIVED,
+        OUT_FOR_DELIVERY,
+        ACCEPTED,
+        REFUSED,
+        REFUNDED,
+        SELLER_PAID
     }
 }

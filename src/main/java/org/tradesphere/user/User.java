@@ -6,6 +6,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
+
 @Document(collection = "users")
 @Getter
 @Setter
@@ -27,7 +29,30 @@ public class User {
 
     private Role role; // BUYER, VENDOR, ADMIN
 
+    private String stripeAccountId;
+
+    @Builder.Default
+    private StripeOnboardingStatus stripeOnboardingStatus = StripeOnboardingStatus.NOT_STARTED;
+
+    @Builder.Default
+    private boolean stripeChargesEnabled = false;
+
+    @Builder.Default
+    private boolean stripePayoutsEnabled = false;
+
+    @Builder.Default
+    private boolean stripeDetailsSubmitted = false;
+
+    private Instant stripeOnboardingUpdatedAt;
+
+    @Builder.Default
+    private Instant createdAt = Instant.now();
+
     public enum Role {
         BUYER, VENDOR, ADMIN
+    }
+
+    public enum StripeOnboardingStatus {
+        NOT_STARTED, PENDING, COMPLETE
     }
 }

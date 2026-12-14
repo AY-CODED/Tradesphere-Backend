@@ -25,6 +25,15 @@ public class Payment {
     private String orderId;
 
     @Indexed
+    private String checkoutSessionId;
+
+    @Indexed
+    private String paymentIntentId;
+
+    @Indexed
+    private String chargeId;
+
+    @Indexed
     private String buyerId;
 
     private String buyerName;
@@ -35,12 +44,14 @@ public class Payment {
 
     private BigDecimal amount;
 
+    private long amountCents;
+
     private String paymentMethod;
 
     private String transactionReference;
 
     @Builder.Default
-    private PaymentStatus status = PaymentStatus.ESCROW_HELD;
+    private PaymentStatus status = PaymentStatus.PAID_HELD;
 
     @Builder.Default
     private Instant processedAt = Instant.now();
@@ -48,6 +59,6 @@ public class Payment {
     private Instant releasedAt;
 
     public enum PaymentStatus {
-        ESCROW_HELD, RELEASED, WITHDRAWN, REFUNDED, FAILED
+        PAID_HELD, SELLER_PAID, REFUNDED, FAILED
     }
 }
